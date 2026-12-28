@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Campus</title>
+<style>
+body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#0b1530;color:#fff;min-height:100vh;display:flex;justify-content:center}
+main{width:100%;max-width:440px;padding:56px 22px;text-align:center}
+h1{font-size:22px;margin:14px 0 4px;letter-spacing:.04em}
+p{opacity:.75;margin:0 0 28px}
+a{display:block;background:#fff;color:#0b1530;text-decoration:none;font-weight:600;padding:16px;border-radius:14px;margin:0 0 12px}
+a:first-of-type{background:#FFD84D}
+</style>
+</head>
+<body>
+<main>
+<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#FFD84D" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 4 6 4 9.5s-1.4 6.7-4 9.5c-2.6-2.8-4-6-4-9.5s1.4-6.7 4-9.5z"/></svg>
+<h1>WORLD CAMPUS</h1>
+<p>Admissões internacionais</p>
+<div id="links"></div>
+</main>
+<script>
+  // Os links vem da nuvem; cada clique passa pela funcao, que conta e leva ao destino.
+  var F = 'https://axpbiqbhspwaczbklqnw.supabase.co/functions/v1/bio';
+  var r = (new URLSearchParams(location.search).get('r') || '').replace(/[^a-z]/g, '');
+  fetch(F + '?json=1' + (r ? '&r=' + r : '')).then(function (x) { return x.json(); }).then(function (links) {
+    var caixa = document.getElementById('links');
+    links.forEach(function (l) {
+      var a = document.createElement('a');
+      a.href = F + '?ir=' + l.id + (r ? '&r=' + r : '');
+      a.textContent = l.titulo;
+      caixa.appendChild(a);
+    });
+  });
+</script>
+</body>
+</html>
